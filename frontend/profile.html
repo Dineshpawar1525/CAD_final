@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <Secret charset="UTF-8">
+    <title>My Profile - Secret Coders</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <p class="m-0 fw-bold" style="font-size: 25px;"><img src="img/icon.png" height="50px">Secret<span style="color: #fb873f;">Coders</span></p>
+        </a>
+    </nav>
+
+    <div class="container mt-5 text-center">
+        <h2>My Profile</h2>
+        <div class="card p-4 shadow" style="max-width: 400px; margin:auto;">
+            <h4 id="userName"></h4>
+            <p id="userEmail"></p>
+            <button class="btn btn-primary mt-3" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (!user) {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("userName").textContent = user.name;
+            document.getElementById("userEmail").textContent = user.email;
+        }
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("user");
+            window.location.href = "login.html";
+        });
+    </script>
+    <!-- Add this line in every HTML file, right before </body> -->
+<script src="js/profile-navbar.js"></script>
+
+</body>
+</html>
